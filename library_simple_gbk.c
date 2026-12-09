@@ -354,7 +354,37 @@ int main(void)
 
     /* 3. 加载图书数据 */
     loadBooks();
+     /* 4. 主循环 */
+    while (1) {
+        printf("\n===== 主菜单 =====\n");
+        printf("1. 添加图书\n");
+        printf("2. 显示全部\n");
+        printf("3. 修改图书\n");
+        printf("4. 删除图书\n");
+        printf("5. 查找图书\n");
+        printf("6. 排序\n");
+        printf("7. 统计信息\n");
+        printf("0. 退出\n");
+        printf("请选择：");
+        readLine(tmp, sizeof tmp);
 
+        switch (atoi(tmp)) {
+            case 1: addBook();    break;
+            case 2: showAll(0);   break;
+            case 3: modifyBook(); break;
+            case 4: deleteBook(); break;
+            case 5: searchBook(); break;
+            case 6: sortBook();   break;
+            case 7: statistics(); break;
+            case 0:
+                saveBooks();
+                printf("数据已保存，再见\n");
+                pauseBeforeExit();
+                return 0;
+            default:
+                printf("选择无效，请输入 0-7\n");
+        }
+    }
     
     return 0;
 }
